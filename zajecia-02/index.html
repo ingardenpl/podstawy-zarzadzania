@@ -437,6 +437,35 @@ body.komputer .slajd::-webkit-scrollbar-thumb{background:rgba(160,180,210,.25);b
 .tabela table{min-width:100%}
 /* audyt UX: krótsze puste pola formularza na wąskich telefonach */
 @media (max-width:360px){.zadanie textarea{min-height:5em}.zadanie{padding:12px}}
+
+/* Zapis do PDF (pdf.js) */
+.opcje-pdf{display:flex;flex-direction:column;align-items:stretch}
+.opcje-pdf .btn{width:100%}
+.pdf-pomoc{font-size:.78rem;color:var(--tekst2);margin:.3em 0 .2em}
+.druk-naglowek,.druk-pole{display:none}
+@media print{
+  @page{margin:14mm 12mm}
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important;color:#111!important;font-size:11.5pt}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .gora,.dol,.spis,.przew-warstwa,#niebo,.horyzont-ramka,.przyciski,.status,.licz,.os,.pdf-pomoc,[data-dalej],.tylko-prowadzacy{display:none!important}
+  .tor{position:static!important;inset:auto!important;padding:0!important;margin:0!important;overflow:visible!important}
+  .slajd{position:static!important;opacity:1!important;transform:none!important;overflow:visible!important;height:auto!important;padding:0 0 10pt!important;margin:0 0 12pt!important;border-bottom:1px solid #bbb;break-after:auto!important;box-shadow:none!important;background:none!important}
+  .slajd>.wnetrze{max-width:none!important}
+  .slajd,.slajd *{visibility:visible!important;transition:none!important;animation:none!important}
+  .okladka .wnetrze,.rozdzial .wnetrze,.rozdzial,.okladka{min-height:0!important}
+  .rozdzial .wnetrze{display:block!important;text-align:left}
+  .slajd.rozdzial,.slajd.okladka{break-before:page}
+  .slajd:first-of-type{break-before:auto}
+  .ramka,.kafel,.zapamietaj,.pyt,details.krok,figure,table,.studio-karta{break-inside:avoid}
+  h1,h2,h3{break-after:avoid}
+  .zakl-panel{display:block!important;border-top:1px dashed #bbb;padding-top:6pt;margin-top:6pt}
+  .odslona[hidden]{display:block!important}
+  textarea,.zadanie input[type=text],.slajd input[type=text]{display:none!important}
+  .druk-pole{display:block!important;white-space:pre-wrap;border:1px solid #bbb;border-radius:6px;padding:5pt 7pt;margin:2pt 0 6pt;min-height:1.4em}
+  .druk-naglowek{display:block!important;font-size:9pt;color:#555;border-bottom:1px solid #bbb;padding-bottom:4pt;margin-bottom:10pt}
+  a{color:#111;text-decoration:underline}
+  .wybor{border:1px solid #bbb!important;background:none!important;color:#111!important}
+}
 </style>
 </head>
 <body>
@@ -2699,6 +2728,44 @@ wsz('.zadanie[data-zadanie]').forEach(function(z){var id=z.dataset.zadanie,klucz
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){zapas(t)});else zapas(t)};
   z.querySelector('[data-pobierz]').onclick=function(){var b=new Blob([tekst()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
     a.href=URL.createObjectURL(b);a.download='zajecia-'+NR+'-studio-'+id+'.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);st.textContent='Plik pobrany. Wyślij go prowadzącemu.'}});
+})();
+
+/* Zapis zajęć do PDF: przycisk w menu otwiera okno drukowania przeglądarki („Zapisz jako PDF”).
+   Na czas wydruku: jasny motyw, wszystkie slajdy jeden pod drugim, rozwinięte kroki i zakładki,
+   a wpisane odpowiedzi w polach jako zwykły tekst. Po wydruku wszystko wraca. */
+(function(){
+'use strict';
+var opcje=document.querySelector('.spis .opcje');
+function wsz(s,c){return [].slice.call((c||document).querySelectorAll(s))}
+var przywroc=null;
+function przygotuj(){
+  if(przywroc)return;
+  var html=document.documentElement,motyw=html.getAttribute('data-theme'),zm=[];
+  html.setAttribute('data-theme','light');document.body.classList.add('druk');
+  wsz('details').forEach(function(d){if(!d.open){d.open=true;zm.push(function(){d.open=false})}});
+  wsz('.zakl-panel[hidden]').forEach(function(p){p.hidden=false;zm.push(function(){p.hidden=true})});
+  wsz('textarea, .zadanie input[type=text], .slajd input[type=text]').forEach(function(p){
+    var d=document.createElement('div');d.className='druk-pole';d.textContent=p.value.trim()||'—';
+    p.parentNode.insertBefore(d,p.nextSibling);zm.push(function(){d.remove()})});
+  var n=document.createElement('div');n.className='druk-naglowek';
+  n.textContent=(document.title||'').replace(/^\[prowadzący\] /,'')+' · zapisano '+new Date().toLocaleDateString('pl-PL')+' · '+location.href.split('#')[0];
+  var tor=document.querySelector('.tor')||document.body;tor.insertBefore(n,tor.firstChild);zm.push(function(){n.remove()});
+  przywroc=function(){zm.reverse().forEach(function(f){f()});document.body.classList.remove('druk');
+    if(motyw===null)html.removeAttribute('data-theme');else html.setAttribute('data-theme',motyw);przywroc=null};
+}
+function zakoncz(){if(przywroc)przywroc()}
+addEventListener('beforeprint',przygotuj);
+addEventListener('afterprint',function(){setTimeout(zakoncz,300)});
+function zapisz(){var z=document.getElementById('spis');if(z)z.classList.remove('otwarty');przygotuj();setTimeout(function(){window.print();
+  /* zapas dla telefonów, na których okno drukowania nie zgłasza końca: przywróć widok przy pierwszym dotknięciu */
+  setTimeout(function(){addEventListener('pointerdown',zakoncz,{once:true})},1000)},120)}
+window.zapiszPDF=zapisz;
+if(!opcje)return;
+var b=document.createElement('button');b.type='button';b.className='btn';b.textContent='⤓ Zapisz zajęcia jako PDF';
+var p=document.createElement('p');p.className='pdf-pomoc';p.textContent='W oknie drukowania wybierz „Zapisz jako PDF”. Twoje odpowiedzi z pól tekstowych też trafią do pliku.';
+b.onclick=zapisz;
+var w=document.createElement('div');w.className='opcje-pdf';w.appendChild(b);w.appendChild(p);
+var gl=opcje.querySelector('.opcje-glowne');if(gl&&gl.nextSibling)opcje.insertBefore(w,gl.nextSibling);else opcje.appendChild(w);
 })();
 </script>
 </body>
