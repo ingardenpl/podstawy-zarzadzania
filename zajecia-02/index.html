@@ -437,6 +437,10 @@ body.komputer .slajd::-webkit-scrollbar-thumb{background:rgba(160,180,210,.25);b
 .tabela table{min-width:100%}
 /* audyt UX: krótsze puste pola formularza na wąskich telefonach */
 @media (max-width:360px){.zadanie textarea{min-height:5em}.zadanie{padding:12px}}
+/* praca własna (data-solo) i krótkie zadania w trakcie (data-krotkie) */
+.zadanie[data-krotkie]{border-left-color:var(--akcent);padding:12px 14px}
+.zadanie[data-krotkie] textarea{min-height:4em}
+.zadanie[data-krotkie] .status{min-height:0}
 
 /* Zapis do PDF (pdf.js) */
 .opcje-pdf{display:flex;flex-direction:column;align-items:stretch}
@@ -537,6 +541,20 @@ body.komputer .slajd::-webkit-scrollbar-thumb{background:rgba(160,180,210,.25);b
   <h1>Bombowce B-17</h1>
   <p class="haslo">Co mówią nam dane, których nie widać?</p>
   <p class="dalej">przesuń dalej ›</p>
+</div>
+</section>
+
+<section class="slajd" data-p="1" data-tytul="Praca własna: Twoja organizacja pod lupą">
+<div class="wnetrze">
+  <span class="etap">Część 1 · praca własna · 15 minut</span>
+  <h2>Twoja organizacja pod lupą</h2>
+  <p>Zanim zaczniemy podróż przez historię, przyjrzyj się organizacji, którą znasz od środka: drużynie, kołu naukowemu, miejscu pracy, samorządowi albo zespołowi wolontariuszy.</p>
+  <details class="krok"><summary>Krok 1</summary><p>Wybierz jedną organizację, do której należysz albo należałeś/należałaś.</p></details><details class="krok"><summary>Krok 2</summary><p>Opisz, kto w niej decyduje i skąd wiadomo, co komu wolno.</p></details><details class="krok"><summary>Krok 3</summary><p>Wyobraź sobie, że rośnie dziesięciokrotnie. Co się zepsuje najpierw?</p></details>
+  <div class="zadanie" data-solo data-zadanie="praca-wlasna" data-tytul="Praca własna: Twoja organizacja pod lupą (zajęcia 2)">
+    <p class="naglowek-zad">Praca własna · opis i prognoza</p>
+    <p>Pracujesz sam/sama przez 15 minut. Piszesz hasłami. Nie ma złych odpowiedzi, liczy się konkret z własnego doświadczenia.</p>
+    <label for="pw1">Jaka to organizacja i ile osób liczy?</label><textarea id="pw1" data-pole="pole1" data-slowa="10–30"></textarea><label for="pw2">Kto decyduje? Jakie reguły są spisane, a jakie niespisane?</label><textarea id="pw2" data-pole="pole2" data-slowa="20–50"></textarea><label for="pw3">Co się zepsuje, gdy będzie w niej 10 razy więcej osób? Dlaczego?</label><textarea id="pw3" data-pole="pole3" data-slowa="20–50"></textarea><label for="pw4">Jedno pytanie o organizacje, na które chcesz dziś dostać odpowiedź</label><textarea id="pw4" data-pole="pole4" data-slowa="5–25"></textarea>
+  </div>
 </div>
 </section>
 
@@ -1155,6 +1173,18 @@ body.komputer .slajd::-webkit-scrollbar-thumb{background:rgba(160,180,210,.25);b
 </div>
 </section>
 
+<section class="slajd" data-p="6" data-tytul="Na 3 minuty: zadanie 1">
+<div class="wnetrze">
+  <span class="etap">6 · Na 3 minuty</span>
+  <h2>Zanim pójdziemy dalej</h2>
+  <div class="zadanie" data-krotkie data-zadanie="krotkie-1" data-tytul="Krótkie zadanie 1 (zajęcia 2)">
+    <p class="naglowek-zad">Krótkie zadanie · samodzielnie</p>
+    <label for="kr1">Podaj dane, które zbiera o Tobie jakaś aplikacja (np. kroki, czas przed ekranem). Jaka informacja z nich wynika i jaką decyzję mógłbyś/mogłabyś na tej podstawie podjąć?</label><textarea id="kr1" data-pole="odpowiedz" data-slowa="10–40"></textarea>
+    <p class="male">Odpowiedź zapisuje się w Twoim telefonie. Wrócimy do niej za chwilę w rozmowie.</p>
+  </div>
+</div>
+</section>
+
 <section class="slajd" data-p="6" data-tytul="DIKW: ułóż" data-id="dikw">
 <div class="wnetrze">
   <span class="etap">6 · Od danych do mądrości</span>
@@ -1527,6 +1557,18 @@ body.komputer .slajd::-webkit-scrollbar-thumb{background:rgba(160,180,210,.25);b
   <h1>Posłuszeństwo</h1>
   <p class="haslo">„Proszę kontynuować”.</p>
   <p class="dalej">przesuń dalej ›</p>
+</div>
+</section>
+
+<section class="slajd" data-p="9" data-tytul="Na 3 minuty: zadanie 2">
+<div class="wnetrze">
+  <span class="etap">9 · Na 3 minuty</span>
+  <h2>Zanim pójdziemy dalej</h2>
+  <div class="zadanie" data-krotkie data-zadanie="krotkie-2" data-tytul="Krótkie zadanie 2 (zajęcia 2)">
+    <p class="naglowek-zad">Krótkie zadanie · samodzielnie</p>
+    <label for="kr2">Napisz jedno polecenie, którego nie wykonał(a)byś w pracy, nawet gdyby przełożony nalegał. Dlaczego właśnie to?</label><textarea id="kr2" data-pole="odpowiedz" data-slowa="10–40"></textarea>
+    <p class="male">Odpowiedź zapisuje się w Twoim telefonie. Wrócimy do niej za chwilę w rozmowie.</p>
+  </div>
 </div>
 </section>
 
@@ -2708,10 +2750,13 @@ function gl(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function gz(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function wsz(s,c){return [].slice.call((c||document).querySelectorAll(s))}
 wsz('.zadanie[data-zadanie]').forEach(function(z){var id=z.dataset.zadanie,klucz=KL+'zad:'+id,dane={};try{dane=JSON.parse(gl(klucz)||'{}')}catch(e){}
-  var tytul=z.dataset.tytul||('Zadanie '+id),pola=wsz('[data-pole]',z);
-  var gr=document.createElement('div');gr.innerHTML='<label>Skład grupy (imiona i nazwiska)</label><input type="text" autocomplete="off" data-grupa>';z.appendChild(gr);
-  var ai=document.createElement('div');ai.innerHTML='<label>Czy korzystaliście z AI? Do czego? (jedno zdanie)</label><input type="text" data-ai>';z.appendChild(ai);
-  var pr=document.createElement('div');pr.className='przyciski';pr.innerHTML='<button class="btn glowny" type="button" data-kopiuj>Kopiuj wynik grupy</button><button class="btn" type="button" data-pobierz>Pobierz plik .txt</button>';z.appendChild(pr);
+  var tytul=z.dataset.tytul||('Zadanie '+id),pola=wsz('[data-pole]',z),solo=z.hasAttribute('data-solo'),krotkie=z.hasAttribute('data-krotkie');
+  /* data-krotkie: tylko pole zapisywane w telefonie; data-solo: praca własna (imię zamiast składu grupy) */
+  var gr=document.createElement('div');gr.innerHTML=solo?'<label>Imię i nazwisko</label><input type="text" autocomplete="name" data-grupa>':'<label>Skład grupy (imiona i nazwiska)</label><input type="text" autocomplete="off" data-grupa>';
+  var ai=document.createElement('div');ai.innerHTML=solo?'<label>Czy korzystałeś/korzystałaś z AI? Do czego? (jedno zdanie)</label><input type="text" data-ai>':'<label>Czy korzystaliście z AI? Do czego? (jedno zdanie)</label><input type="text" data-ai>';
+  var pr=document.createElement('div');pr.className='przyciski';pr.innerHTML=solo?'<button class="btn glowny" type="button" data-kopiuj>Kopiuj odpowiedź</button><button class="btn" type="button" data-pobierz>Pobierz plik .txt</button>':'<button class="btn glowny" type="button" data-kopiuj>Kopiuj wynik grupy</button><button class="btn" type="button" data-pobierz>Pobierz plik .txt</button>';
+  if(krotkie){gr.hidden=true;ai.hidden=true;pr.hidden=true}
+  z.appendChild(gr);z.appendChild(ai);z.appendChild(pr);
   var st=document.createElement('p');st.className='status';st.setAttribute('aria-live','polite');z.appendChild(st);
   var tz=null;function zapisano(){st.textContent='Zapisano w telefonie.';clearTimeout(tz);tz=setTimeout(function(){if(st.textContent==='Zapisano w telefonie.')st.textContent=''},2500)}
   var gg=z.querySelector('[data-grupa]'),ai2=z.querySelector('[data-ai]');gg.value=dane._grupa||'';ai2.value=dane._ai||'';
@@ -2720,9 +2765,9 @@ wsz('.zadanie[data-zadanie]').forEach(function(z){var id=z.dataset.zadanie,klucz
     function licz(){if(lc){var n=(p.value.trim().match(/\S+/g)||[]).length;lc.textContent=n+' słów (cel: '+p.dataset.slowa+')'}}licz();
     p.addEventListener('input',function(){dane[k]=p.value;licz();zapisz()})});
   gg.addEventListener('input',function(){dane._grupa=gg.value;zapisz()});ai2.addEventListener('input',function(){dane._ai=ai2.value;zapisz()});
-  function tekst(){var t=[(document.title||'').replace(/^\[prowadzący\] /,''),tytul,'Grupa: '+(gg.value||'…'),''];
+  function tekst(){var t=[(document.title||'').replace(/^\[prowadzący\] /,''),tytul,(solo?'Imię i nazwisko: ':'Grupa: ')+(gg.value||'…'),''];
     pola.forEach(function(p){var lab=z.querySelector('label[for="'+p.id+'"]'),n=lab?lab.textContent:(p.getAttribute('aria-label')||p.dataset.pole);t.push(n);t.push(p.value.trim()||'(brak odpowiedzi)');t.push('')});
-    t.push('AI: '+(ai2.value.trim()||'nie korzystaliśmy'));return t.join('\n')}
+    t.push('AI: '+(ai2.value.trim()||(solo?'nie korzystałem/korzystałam':'nie korzystaliśmy')));return t.join('\n')}
   z.querySelector('[data-kopiuj]').onclick=function(){var t=tekst();function ok(){st.textContent='Skopiowane. Wklej do wiadomości do prowadzącego.'}
     function zapas(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){st.textContent='Nie udało się skopiować. Pobierz plik.'}a.remove()}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){zapas(t)});else zapas(t)};

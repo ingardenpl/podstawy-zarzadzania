@@ -416,6 +416,10 @@ body.komputer .slajd::-webkit-scrollbar-thumb{background:rgba(160,180,210,.25);b
 .tabela table{min-width:100%}
 /* audyt UX: krótsze puste pola formularza na wąskich telefonach */
 @media (max-width:360px){.zadanie textarea{min-height:5em}.zadanie{padding:12px}}
+/* praca własna (data-solo) i krótkie zadania w trakcie (data-krotkie) */
+.zadanie[data-krotkie]{border-left-color:var(--akcent);padding:12px 14px}
+.zadanie[data-krotkie] textarea{min-height:4em}
+.zadanie[data-krotkie] .status{min-height:0}
 
 /* Zapis do PDF (pdf.js) */
 .opcje-pdf{display:flex;flex-direction:column;align-items:stretch}
@@ -1283,10 +1287,13 @@ function gl(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function gz(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function wsz(s,c){return [].slice.call((c||document).querySelectorAll(s))}
 wsz('.zadanie[data-zadanie]').forEach(function(z){var id=z.dataset.zadanie,klucz=KL+'zad:'+id,dane={};try{dane=JSON.parse(gl(klucz)||'{}')}catch(e){}
-  var tytul=z.dataset.tytul||('Zadanie '+id),pola=wsz('[data-pole]',z);
-  var gr=document.createElement('div');gr.innerHTML='<label>Skład grupy (imiona i nazwiska)</label><input type="text" autocomplete="off" data-grupa>';z.appendChild(gr);
-  var ai=document.createElement('div');ai.innerHTML='<label>Czy korzystaliście z AI? Do czego? (jedno zdanie)</label><input type="text" data-ai>';z.appendChild(ai);
-  var pr=document.createElement('div');pr.className='przyciski';pr.innerHTML='<button class="btn glowny" type="button" data-kopiuj>Kopiuj wynik grupy</button><button class="btn" type="button" data-pobierz>Pobierz plik .txt</button>';z.appendChild(pr);
+  var tytul=z.dataset.tytul||('Zadanie '+id),pola=wsz('[data-pole]',z),solo=z.hasAttribute('data-solo'),krotkie=z.hasAttribute('data-krotkie');
+  /* data-krotkie: tylko pole zapisywane w telefonie; data-solo: praca własna (imię zamiast składu grupy) */
+  var gr=document.createElement('div');gr.innerHTML=solo?'<label>Imię i nazwisko</label><input type="text" autocomplete="name" data-grupa>':'<label>Skład grupy (imiona i nazwiska)</label><input type="text" autocomplete="off" data-grupa>';
+  var ai=document.createElement('div');ai.innerHTML=solo?'<label>Czy korzystałeś/korzystałaś z AI? Do czego? (jedno zdanie)</label><input type="text" data-ai>':'<label>Czy korzystaliście z AI? Do czego? (jedno zdanie)</label><input type="text" data-ai>';
+  var pr=document.createElement('div');pr.className='przyciski';pr.innerHTML=solo?'<button class="btn glowny" type="button" data-kopiuj>Kopiuj odpowiedź</button><button class="btn" type="button" data-pobierz>Pobierz plik .txt</button>':'<button class="btn glowny" type="button" data-kopiuj>Kopiuj wynik grupy</button><button class="btn" type="button" data-pobierz>Pobierz plik .txt</button>';
+  if(krotkie){gr.hidden=true;ai.hidden=true;pr.hidden=true}
+  z.appendChild(gr);z.appendChild(ai);z.appendChild(pr);
   var st=document.createElement('p');st.className='status';st.setAttribute('aria-live','polite');z.appendChild(st);
   var tz=null;function zapisano(){st.textContent='Zapisano w telefonie.';clearTimeout(tz);tz=setTimeout(function(){if(st.textContent==='Zapisano w telefonie.')st.textContent=''},2500)}
   var gg=z.querySelector('[data-grupa]'),ai2=z.querySelector('[data-ai]');gg.value=dane._grupa||'';ai2.value=dane._ai||'';
@@ -1295,9 +1302,9 @@ wsz('.zadanie[data-zadanie]').forEach(function(z){var id=z.dataset.zadanie,klucz
     function licz(){if(lc){var n=(p.value.trim().match(/\S+/g)||[]).length;lc.textContent=n+' słów (cel: '+p.dataset.slowa+')'}}licz();
     p.addEventListener('input',function(){dane[k]=p.value;licz();zapisz()})});
   gg.addEventListener('input',function(){dane._grupa=gg.value;zapisz()});ai2.addEventListener('input',function(){dane._ai=ai2.value;zapisz()});
-  function tekst(){var t=[(document.title||'').replace(/^\[prowadzący\] /,''),tytul,'Grupa: '+(gg.value||'…'),''];
+  function tekst(){var t=[(document.title||'').replace(/^\[prowadzący\] /,''),tytul,(solo?'Imię i nazwisko: ':'Grupa: ')+(gg.value||'…'),''];
     pola.forEach(function(p){var lab=z.querySelector('label[for="'+p.id+'"]'),n=lab?lab.textContent:(p.getAttribute('aria-label')||p.dataset.pole);t.push(n);t.push(p.value.trim()||'(brak odpowiedzi)');t.push('')});
-    t.push('AI: '+(ai2.value.trim()||'nie korzystaliśmy'));return t.join('\n')}
+    t.push('AI: '+(ai2.value.trim()||(solo?'nie korzystałem/korzystałam':'nie korzystaliśmy')));return t.join('\n')}
   z.querySelector('[data-kopiuj]').onclick=function(){var t=tekst();function ok(){st.textContent='Skopiowane. Wklej do wiadomości do prowadzącego.'}
     function zapas(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){st.textContent='Nie udało się skopiować. Pobierz plik.'}a.remove()}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){zapas(t)});else zapas(t)};

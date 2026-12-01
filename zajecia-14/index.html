@@ -416,6 +416,10 @@ body.komputer .slajd::-webkit-scrollbar-thumb{background:rgba(160,180,210,.25);b
 .tabela table{min-width:100%}
 /* audyt UX: krótsze puste pola formularza na wąskich telefonach */
 @media (max-width:360px){.zadanie textarea{min-height:5em}.zadanie{padding:12px}}
+/* praca własna (data-solo) i krótkie zadania w trakcie (data-krotkie) */
+.zadanie[data-krotkie]{border-left-color:var(--akcent);padding:12px 14px}
+.zadanie[data-krotkie] textarea{min-height:4em}
+.zadanie[data-krotkie] .status{min-height:0}
 
 /* Zapis do PDF (pdf.js) */
 .opcje-pdf{display:flex;flex-direction:column;align-items:stretch}
@@ -507,6 +511,20 @@ body.komputer .slajd::-webkit-scrollbar-thumb{background:rgba(160,180,210,.25);b
   <h1>Kierowca platformy</h1>
   <p class="haslo">Twoim szefem jest aplikacja.</p>
   <p class="dalej">przesuń dalej ›</p>
+</div>
+</section>
+
+<section class="slajd" data-p="1" data-tytul="Praca własna: Algorytm, który mną zarządza">
+<div class="wnetrze">
+  <span class="etap">Na start · praca własna · 15 minut</span>
+  <h2>Algorytm, który mną zarządza</h2>
+  <p>Algorytmy oceniają nas częściej, niż myślimy: przydzielają zlecenia, układają ranking, decydują o widoczności. Wybierz jeden, z którym masz kontakt.</p>
+  <details class="krok"><summary>Krok 1</summary><p>Opisz aplikację i to, co algorytm o Tobie ustala.</p></details><details class="krok"><summary>Krok 2</summary><p>Zapisz, na jakich danych może się opierać.</p></details><details class="krok"><summary>Krok 3</summary><p>Wskaż, czego ten algorytm o Tobie nie wie.</p></details><details class="krok"><summary>Krok 4</summary><p>Sprawdź, czy możesz się odwołać albo poznać powód decyzji.</p></details>
+  <div class="zadanie" data-solo data-zadanie="praca-wlasna" data-tytul="Praca własna: Algorytm, który mną zarządza (zajęcia 14)">
+    <p class="naglowek-zad">Praca własna · analiza wpływu</p>
+    <p>Pracujesz sam/sama przez 15 minut. Piszesz hasłami. Nie ma złych odpowiedzi, liczy się konkret z własnego doświadczenia.</p>
+    <label for="pw1">Aplikacja i decyzja algorytmu</label><textarea id="pw1" data-pole="pole1" data-slowa="10–30"></textarea><label for="pw2">Na jakich danych się opiera?</label><textarea id="pw2" data-pole="pole2" data-slowa="10–30"></textarea><label for="pw3">Czego o Tobie nie wie?</label><textarea id="pw3" data-pole="pole3" data-slowa="10–25"></textarea><label for="pw4">Czy możesz się odwołać? Do kogo?</label><textarea id="pw4" data-pole="pole4" data-slowa="10–25"></textarea>
+  </div>
 </div>
 </section>
 
@@ -602,6 +620,18 @@ body.komputer .slajd::-webkit-scrollbar-thumb{background:rgba(160,180,210,.25);b
 </div>
 </section>
 
+<section class="slajd" data-p="2" data-tytul="Na 3 minuty: zadanie 1">
+<div class="wnetrze">
+  <span class="etap">2 · Na 3 minuty</span>
+  <h2>Zanim pójdziemy dalej</h2>
+  <div class="zadanie" data-krotkie data-zadanie="krotkie-1" data-tytul="Krótkie zadanie 1 (zajęcia 14)">
+    <p class="naglowek-zad">Krótkie zadanie · samodzielnie</p>
+    <label for="kr1">Jaki wskaźnik, ocenę albo ranking o Tobie widzi jakaś aplikacja?</label><textarea id="kr1" data-pole="odpowiedz" data-slowa="10–40"></textarea>
+    <p class="male">Odpowiedź zapisuje się w Twoim telefonie. Wrócimy do niej za chwilę w rozmowie.</p>
+  </div>
+</div>
+</section>
+
 <section class="slajd" data-p="2" data-tytul="Stoper w aplikacji 2.0">
 <div class="wnetrze">
   <span class="etap">2 · Cyfrowy tayloryzm</span>
@@ -654,6 +684,18 @@ body.komputer .slajd::-webkit-scrollbar-thumb{background:rgba(160,180,210,.25);b
   <h1>Kto pilnuje algorytmu?</h1>
   <p class="haslo">Organizacja musi zarządzać własną AI.</p>
   <p class="dalej">przesuń dalej ›</p>
+</div>
+</section>
+
+<section class="slajd" data-p="3" data-tytul="Na 3 minuty: zadanie 2">
+<div class="wnetrze">
+  <span class="etap">3 · Na 3 minuty</span>
+  <h2>Zanim pójdziemy dalej</h2>
+  <div class="zadanie" data-krotkie data-zadanie="krotkie-2" data-tytul="Krótkie zadanie 2 (zajęcia 14)">
+    <p class="naglowek-zad">Krótkie zadanie · samodzielnie</p>
+    <label for="kr2">Gdybyś mógł/mogła zadać algorytmowi jedno pytanie o jego decyzję, o co byś zapytał(a)?</label><textarea id="kr2" data-pole="odpowiedz" data-slowa="10–40"></textarea>
+    <p class="male">Odpowiedź zapisuje się w Twoim telefonie. Wrócimy do niej za chwilę w rozmowie.</p>
+  </div>
 </div>
 </section>
 
@@ -1202,10 +1244,13 @@ function gl(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function gz(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function wsz(s,c){return [].slice.call((c||document).querySelectorAll(s))}
 wsz('.zadanie[data-zadanie]').forEach(function(z){var id=z.dataset.zadanie,klucz=KL+'zad:'+id,dane={};try{dane=JSON.parse(gl(klucz)||'{}')}catch(e){}
-  var tytul=z.dataset.tytul||('Zadanie '+id),pola=wsz('[data-pole]',z);
-  var gr=document.createElement('div');gr.innerHTML='<label>Skład grupy (imiona i nazwiska)</label><input type="text" autocomplete="off" data-grupa>';z.appendChild(gr);
-  var ai=document.createElement('div');ai.innerHTML='<label>Czy korzystaliście z AI? Do czego? (jedno zdanie)</label><input type="text" data-ai>';z.appendChild(ai);
-  var pr=document.createElement('div');pr.className='przyciski';pr.innerHTML='<button class="btn glowny" type="button" data-kopiuj>Kopiuj wynik grupy</button><button class="btn" type="button" data-pobierz>Pobierz plik .txt</button>';z.appendChild(pr);
+  var tytul=z.dataset.tytul||('Zadanie '+id),pola=wsz('[data-pole]',z),solo=z.hasAttribute('data-solo'),krotkie=z.hasAttribute('data-krotkie');
+  /* data-krotkie: tylko pole zapisywane w telefonie; data-solo: praca własna (imię zamiast składu grupy) */
+  var gr=document.createElement('div');gr.innerHTML=solo?'<label>Imię i nazwisko</label><input type="text" autocomplete="name" data-grupa>':'<label>Skład grupy (imiona i nazwiska)</label><input type="text" autocomplete="off" data-grupa>';
+  var ai=document.createElement('div');ai.innerHTML=solo?'<label>Czy korzystałeś/korzystałaś z AI? Do czego? (jedno zdanie)</label><input type="text" data-ai>':'<label>Czy korzystaliście z AI? Do czego? (jedno zdanie)</label><input type="text" data-ai>';
+  var pr=document.createElement('div');pr.className='przyciski';pr.innerHTML=solo?'<button class="btn glowny" type="button" data-kopiuj>Kopiuj odpowiedź</button><button class="btn" type="button" data-pobierz>Pobierz plik .txt</button>':'<button class="btn glowny" type="button" data-kopiuj>Kopiuj wynik grupy</button><button class="btn" type="button" data-pobierz>Pobierz plik .txt</button>';
+  if(krotkie){gr.hidden=true;ai.hidden=true;pr.hidden=true}
+  z.appendChild(gr);z.appendChild(ai);z.appendChild(pr);
   var st=document.createElement('p');st.className='status';st.setAttribute('aria-live','polite');z.appendChild(st);
   var tz=null;function zapisano(){st.textContent='Zapisano w telefonie.';clearTimeout(tz);tz=setTimeout(function(){if(st.textContent==='Zapisano w telefonie.')st.textContent=''},2500)}
   var gg=z.querySelector('[data-grupa]'),ai2=z.querySelector('[data-ai]');gg.value=dane._grupa||'';ai2.value=dane._ai||'';
@@ -1214,9 +1259,9 @@ wsz('.zadanie[data-zadanie]').forEach(function(z){var id=z.dataset.zadanie,klucz
     function licz(){if(lc){var n=(p.value.trim().match(/\S+/g)||[]).length;lc.textContent=n+' słów (cel: '+p.dataset.slowa+')'}}licz();
     p.addEventListener('input',function(){dane[k]=p.value;licz();zapisz()})});
   gg.addEventListener('input',function(){dane._grupa=gg.value;zapisz()});ai2.addEventListener('input',function(){dane._ai=ai2.value;zapisz()});
-  function tekst(){var t=[(document.title||'').replace(/^\[prowadzący\] /,''),tytul,'Grupa: '+(gg.value||'…'),''];
+  function tekst(){var t=[(document.title||'').replace(/^\[prowadzący\] /,''),tytul,(solo?'Imię i nazwisko: ':'Grupa: ')+(gg.value||'…'),''];
     pola.forEach(function(p){var lab=z.querySelector('label[for="'+p.id+'"]'),n=lab?lab.textContent:(p.getAttribute('aria-label')||p.dataset.pole);t.push(n);t.push(p.value.trim()||'(brak odpowiedzi)');t.push('')});
-    t.push('AI: '+(ai2.value.trim()||'nie korzystaliśmy'));return t.join('\n')}
+    t.push('AI: '+(ai2.value.trim()||(solo?'nie korzystałem/korzystałam':'nie korzystaliśmy')));return t.join('\n')}
   z.querySelector('[data-kopiuj]').onclick=function(){var t=tekst();function ok(){st.textContent='Skopiowane. Wklej do wiadomości do prowadzącego.'}
     function zapas(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){st.textContent='Nie udało się skopiować. Pobierz plik.'}a.remove()}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){zapas(t)});else zapas(t)};

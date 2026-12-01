@@ -416,6 +416,10 @@ body.komputer .slajd::-webkit-scrollbar-thumb{background:rgba(160,180,210,.25);b
 .tabela table{min-width:100%}
 /* audyt UX: krótsze puste pola formularza na wąskich telefonach */
 @media (max-width:360px){.zadanie textarea{min-height:5em}.zadanie{padding:12px}}
+/* praca własna (data-solo) i krótkie zadania w trakcie (data-krotkie) */
+.zadanie[data-krotkie]{border-left-color:var(--akcent);padding:12px 14px}
+.zadanie[data-krotkie] textarea{min-height:4em}
+.zadanie[data-krotkie] .status{min-height:0}
 
 /* Zapis do PDF (pdf.js) */
 .opcje-pdf{display:flex;flex-direction:column;align-items:stretch}
@@ -510,6 +514,20 @@ body.komputer .slajd::-webkit-scrollbar-thumb{background:rgba(160,180,210,.25);b
 </div>
 </section>
 
+<section class="slajd" data-p="1" data-tytul="Praca własna: Co mnie naprawdę motywuje">
+<div class="wnetrze">
+  <span class="etap">Na start · praca własna · 15 minut</span>
+  <h2>Co mnie naprawdę motywuje</h2>
+  <p>Herzberg pytał ludzi o chwile, gdy byli w pracy wyjątkowo zadowoleni i wyjątkowo niezadowoleni. Zrób to samo na własnym przykładzie: praca, staż, wolontariat albo studia.</p>
+  <details class="krok"><summary>Krok 1</summary><p>Opisz jedną sytuację, w której byłeś/byłaś wyjątkowo zadowolony/zadowolona.</p></details><details class="krok"><summary>Krok 2</summary><p>Opisz jedną sytuację wyjątkowego niezadowolenia.</p></details><details class="krok"><summary>Krok 3</summary><p>Zastanów się, co było przyczyną w każdej z nich.</p></details><details class="krok"><summary>Krok 4</summary><p>Sprawdź, czy przyczyny są tego samego rodzaju.</p></details>
+  <div class="zadanie" data-solo data-zadanie="praca-wlasna" data-tytul="Praca własna: Co mnie naprawdę motywuje (zajęcia 8)">
+    <p class="naglowek-zad">Praca własna · autodiagnoza</p>
+    <p>Pracujesz sam/sama przez 15 minut. Piszesz hasłami. Nie ma złych odpowiedzi, liczy się konkret z własnego doświadczenia.</p>
+    <label for="pw1">Sytuacja zadowolenia i jej przyczyna</label><textarea id="pw1" data-pole="pole1" data-slowa="15–40"></textarea><label for="pw2">Sytuacja niezadowolenia i jej przyczyna</label><textarea id="pw2" data-pole="pole2" data-slowa="15–40"></textarea><label for="pw3">Czy te przyczyny są różnego rodzaju? Czego dotyczą?</label><textarea id="pw3" data-pole="pole3" data-slowa="10–30"></textarea>
+  </div>
+</div>
+</section>
+
 <section class="slajd" data-p="1" data-tytul="Hipotezy przed wynikami">
 <div class="wnetrze">
   <span class="etap">1 · Haczyk</span>
@@ -581,6 +599,18 @@ body.komputer .slajd::-webkit-scrollbar-thumb{background:rgba(160,180,210,.25);b
   <h1>Mayo i grupa</h1>
   <p class="haslo">Fabryka to także społeczność.</p>
   <p class="dalej">przesuń dalej ›</p>
+</div>
+</section>
+
+<section class="slajd" data-p="2" data-tytul="Na 3 minuty: zadanie 1">
+<div class="wnetrze">
+  <span class="etap">2 · Na 3 minuty</span>
+  <h2>Zanim pójdziemy dalej</h2>
+  <div class="zadanie" data-krotkie data-zadanie="krotkie-1" data-tytul="Krótkie zadanie 1 (zajęcia 8)">
+    <p class="naglowek-zad">Krótkie zadanie · samodzielnie</p>
+    <label for="kr1">Czy zdarzyło Ci się pracować lepiej tylko dlatego, że ktoś patrzył? Opisz krótko.</label><textarea id="kr1" data-pole="odpowiedz" data-slowa="10–40"></textarea>
+    <p class="male">Odpowiedź zapisuje się w Twoim telefonie. Wrócimy do niej za chwilę w rozmowie.</p>
+  </div>
 </div>
 </section>
 
@@ -752,6 +782,18 @@ body.komputer .slajd::-webkit-scrollbar-thumb{background:rgba(160,180,210,.25);b
   <h1>Godność w prawie</h1>
   <p class="haslo">Grupa ma też swoje prawa.</p>
   <p class="dalej">przesuń dalej ›</p>
+</div>
+</section>
+
+<section class="slajd" data-p="4" data-tytul="Na 3 minuty: zadanie 2">
+<div class="wnetrze">
+  <span class="etap">4 · Na 3 minuty</span>
+  <h2>Zanim pójdziemy dalej</h2>
+  <div class="zadanie" data-krotkie data-zadanie="krotkie-2" data-tytul="Krótkie zadanie 2 (zajęcia 8)">
+    <p class="naglowek-zad">Krótkie zadanie · samodzielnie</p>
+    <label for="kr2">Gdzie przebiega dla Ciebie granica między wymagającym przełożonym a mobbingiem? Jedno lub dwa zdania.</label><textarea id="kr2" data-pole="odpowiedz" data-slowa="10–40"></textarea>
+    <p class="male">Odpowiedź zapisuje się w Twoim telefonie. Wrócimy do niej za chwilę w rozmowie.</p>
+  </div>
 </div>
 </section>
 
@@ -1337,10 +1379,13 @@ function gl(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function gz(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function wsz(s,c){return [].slice.call((c||document).querySelectorAll(s))}
 wsz('.zadanie[data-zadanie]').forEach(function(z){var id=z.dataset.zadanie,klucz=KL+'zad:'+id,dane={};try{dane=JSON.parse(gl(klucz)||'{}')}catch(e){}
-  var tytul=z.dataset.tytul||('Zadanie '+id),pola=wsz('[data-pole]',z);
-  var gr=document.createElement('div');gr.innerHTML='<label>Skład grupy (imiona i nazwiska)</label><input type="text" autocomplete="off" data-grupa>';z.appendChild(gr);
-  var ai=document.createElement('div');ai.innerHTML='<label>Czy korzystaliście z AI? Do czego? (jedno zdanie)</label><input type="text" data-ai>';z.appendChild(ai);
-  var pr=document.createElement('div');pr.className='przyciski';pr.innerHTML='<button class="btn glowny" type="button" data-kopiuj>Kopiuj wynik grupy</button><button class="btn" type="button" data-pobierz>Pobierz plik .txt</button>';z.appendChild(pr);
+  var tytul=z.dataset.tytul||('Zadanie '+id),pola=wsz('[data-pole]',z),solo=z.hasAttribute('data-solo'),krotkie=z.hasAttribute('data-krotkie');
+  /* data-krotkie: tylko pole zapisywane w telefonie; data-solo: praca własna (imię zamiast składu grupy) */
+  var gr=document.createElement('div');gr.innerHTML=solo?'<label>Imię i nazwisko</label><input type="text" autocomplete="name" data-grupa>':'<label>Skład grupy (imiona i nazwiska)</label><input type="text" autocomplete="off" data-grupa>';
+  var ai=document.createElement('div');ai.innerHTML=solo?'<label>Czy korzystałeś/korzystałaś z AI? Do czego? (jedno zdanie)</label><input type="text" data-ai>':'<label>Czy korzystaliście z AI? Do czego? (jedno zdanie)</label><input type="text" data-ai>';
+  var pr=document.createElement('div');pr.className='przyciski';pr.innerHTML=solo?'<button class="btn glowny" type="button" data-kopiuj>Kopiuj odpowiedź</button><button class="btn" type="button" data-pobierz>Pobierz plik .txt</button>':'<button class="btn glowny" type="button" data-kopiuj>Kopiuj wynik grupy</button><button class="btn" type="button" data-pobierz>Pobierz plik .txt</button>';
+  if(krotkie){gr.hidden=true;ai.hidden=true;pr.hidden=true}
+  z.appendChild(gr);z.appendChild(ai);z.appendChild(pr);
   var st=document.createElement('p');st.className='status';st.setAttribute('aria-live','polite');z.appendChild(st);
   var tz=null;function zapisano(){st.textContent='Zapisano w telefonie.';clearTimeout(tz);tz=setTimeout(function(){if(st.textContent==='Zapisano w telefonie.')st.textContent=''},2500)}
   var gg=z.querySelector('[data-grupa]'),ai2=z.querySelector('[data-ai]');gg.value=dane._grupa||'';ai2.value=dane._ai||'';
@@ -1349,9 +1394,9 @@ wsz('.zadanie[data-zadanie]').forEach(function(z){var id=z.dataset.zadanie,klucz
     function licz(){if(lc){var n=(p.value.trim().match(/\S+/g)||[]).length;lc.textContent=n+' słów (cel: '+p.dataset.slowa+')'}}licz();
     p.addEventListener('input',function(){dane[k]=p.value;licz();zapisz()})});
   gg.addEventListener('input',function(){dane._grupa=gg.value;zapisz()});ai2.addEventListener('input',function(){dane._ai=ai2.value;zapisz()});
-  function tekst(){var t=[(document.title||'').replace(/^\[prowadzący\] /,''),tytul,'Grupa: '+(gg.value||'…'),''];
+  function tekst(){var t=[(document.title||'').replace(/^\[prowadzący\] /,''),tytul,(solo?'Imię i nazwisko: ':'Grupa: ')+(gg.value||'…'),''];
     pola.forEach(function(p){var lab=z.querySelector('label[for="'+p.id+'"]'),n=lab?lab.textContent:(p.getAttribute('aria-label')||p.dataset.pole);t.push(n);t.push(p.value.trim()||'(brak odpowiedzi)');t.push('')});
-    t.push('AI: '+(ai2.value.trim()||'nie korzystaliśmy'));return t.join('\n')}
+    t.push('AI: '+(ai2.value.trim()||(solo?'nie korzystałem/korzystałam':'nie korzystaliśmy')));return t.join('\n')}
   z.querySelector('[data-kopiuj]').onclick=function(){var t=tekst();function ok(){st.textContent='Skopiowane. Wklej do wiadomości do prowadzącego.'}
     function zapas(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){st.textContent='Nie udało się skopiować. Pobierz plik.'}a.remove()}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){zapas(t)});else zapas(t)};
